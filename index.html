@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mini App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: var(--tg-theme-bg-color, #ffffff);
+            color: var(--tg-theme-text-color, #000000);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+        }
+
+        .screen {
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .screen.hidden {
+            display: none;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Логотип Telegram в лавандовом цвете */
+        .tg-logo {
+            width: 120px;
+            height: 120px;
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            border-radius: 50%;
+            box-shadow: 0 10px 40px rgba(139, 92, 246, 0.4);
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .tg-logo svg {
+            width: 65px;
+            height: 65px;
+            fill: #ffffff;
+        }
+
+        h1 {
+            font-size: 28px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--tg-theme-text-color, #1a1a1a);
+        }
+
+        p {
+            font-size: 16px;
+            color: var(--tg-theme-hint-color, #8e8e93);
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 16px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #a78bfa 0%, #8b5cf6 100%);
+            border: none;
+            border-radius: 14px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        .btn:active {
+            transform: scale(0.97);
+            box-shadow: 0 3px 10px rgba(139, 92, 246, 0.3);
+        }
+
+        .instruction-text {
+            font-size: 17px;
+            line-height: 1.7;
+            color: var(--tg-theme-text-color, #1a1a1a);
+            padding: 24px;
+            background: var(--tg-theme-secondary-bg-color, #f4f4f7);
+            border-radius: 16px;
+            border-left: 4px solid #8b5cf6;
+            text-align: left;
+        }
+
+        .instruction-text .highlight {
+            color: #8b5cf6;
+            font-weight: 700;
+            font-size: 20px;
+            display: inline-block;
+            padding: 2px 8px;
+            background: rgba(139, 92, 246, 0.15);
+            border-radius: 6px;
+            margin: 0 4px;
+        }
+
+        .instruction-icon {
+            font-size: 48px;
+            margin-bottom: 20px;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Главный экран -->
+    <div class="screen" id="screen-main">
+        <div class="tg-logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/>
+            </svg>
+        </div>
+        <h1>Добро пожаловать!</h1>
+        <p>Нажмите кнопку ниже, чтобы начать</p>
+        <button class="btn" onclick="showInstruction()">Начать</button>
+    </div>
+
+    <!-- Экран с инструкцией -->
+    <div class="screen hidden" id="screen-instruction">
+        <span class="instruction-icon">📨</span>
+        <div class="instruction-text">
+            Уважаемый пользователь!<br><br>
+            Для получения инструкции перейдите в бота и напишите <span class="highlight">/ins</span>
+        </div>
+    </div>
+
+    <script>
+        // Инициализация Telegram WebApp
+        const tg = window.Telegram.WebApp;
+        tg.ready();
+        tg.expand();
+
+        // Применяем тему Telegram
+        tg.setHeaderColor('#8b5cf6');
+
+        function showInstruction() {
+            document.getElementById('screen-main').classList.add('hidden');
+            document.getElementById('screen-instruction').classList.remove('hidden');
+            
+            // Тактильная отдача (вибрация)
+            if (tg.HapticFeedback) {
+                tg.HapticFeedback.impactOccurred('medium');
+            }
+        }
+    </script>
+</body>
+</html>
